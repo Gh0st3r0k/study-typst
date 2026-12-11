@@ -4,14 +4,14 @@ Learn Typst by making seven small documents. Each level gives you a typesetting 
 
 ## Download and start
 
-Choose the archive for your computer. Each download includes the launcher and Typst 0.14.2. The seven exercises work offline after extraction.
+Clone this repository, or use **Code → Download ZIP** on GitHub and extract it once. Both platform folders include Typst 0.14.2. All seven exercises work offline.
 
-| Platform | Download | Double-click |
+| Platform | Folder | Double-click |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/Gh0st3r0k/study-typst/raw/refs/heads/main/downloads/Typst-Windows-x64.zip) | `Start.exe` |
-| Linux x64 | [Linux ZIP](https://github.com/Gh0st3r0k/study-typst/raw/refs/heads/main/downloads/Typst-Linux-x64.zip) | `Start` |
+| Windows x64 | [windows](windows/) | `Start.exe` |
+| Linux x64 | [linux](linux/) | `Start` |
 
-1. Extract the **entire archive** to a folder. Keep the launcher and the `tools` directory together.
+1. Open the folder for your system. If you move it, keep the launcher and its `tools` directory together.
 2. Double-click the launcher. It starts a local server and opens your default browser. Use a browser with a built-in PDF viewer.
 3. Keep the launcher running while you practice. To quit, stop the launcher process. Closing the browser tab leaves the server running.
 
@@ -52,7 +52,7 @@ Drafts, the selected level and completion marks are saved automatically in the c
 | The browser does not open | With the launcher running, open `http://127.0.0.1:28461` manually. |
 | A second launch reports that the address is in use | Reopen the existing session at the address above. If another application owns port 28461, free the port and relaunch. |
 | Linux refuses to start the launcher or compiler | In the file manager's permissions settings, allow execution of both `Start` and `tools/typst`. |
-| Building reports a missing executable | Extract the whole ZIP again. The launcher expects `tools/typst.exe` on Windows or `tools/typst` on Linux. |
+| Building reports a missing executable | Restore the tools directory from the matching platform folder. The launcher expects `tools/typst.exe` on Windows or `tools/typst` on Linux. |
 | The editor works but the preview is blank after a successful build | Enable inline PDF viewing in the browser settings. |
 | A large document fails | Each build accepts up to 256 KiB of source and has a 20-second timeout. The editor supports one source file per exercise. |
 
@@ -72,7 +72,7 @@ go build -o Start main.go
 go build -o Start.exe main.go
 ```
 
-Create a `tools` directory beside the launcher and place the extracted Typst executable there using the filename listed above. Launch the app and compile the first exercise to verify your build. The packaged downloads include the compiler's license in `tools/LICENSE`. [Official Typst 0.14.2 release](https://github.com/typst/typst/releases/tag/v0.14.2)
+Create a `tools` directory beside the launcher and place the extracted Typst executable there using the filename listed above. Launch the app and compile the first exercise to verify your build. Both platform folders include the compiler's license in `tools/LICENSE`. [Official Typst 0.14.2 release](https://github.com/typst/typst/releases/tag/v0.14.2)
 
 The exercises, hints, editor and progress tracking live in `index.html`. To add a level, append a title, task and hint to the `tasks` array. Existing drafts use the array index as their level ID, so appending preserves their associations. Rebuild the launcher after changing the page because Go embeds it at build time.
 
